@@ -127,45 +127,105 @@ body {
   }
 
   #safari {
-    @apply w-4xl absolute top-40 left-2/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+    position: absolute;
+    top: 8vh;
+    right: 0;
+    left: 0;
+    margin-inline: auto;
+    display: flex;
+    width: min(72rem, calc(100vw - 2rem));
+    height: min(44rem, calc(100dvh - 10rem));
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: white;
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.35);
 
     .search {
-      @apply flex items-center gap-3 w-2/3 bg-white border border-gray-300 rounded-lg px-3 py-2;
+      @apply flex w-full max-w-xl items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-gray-500;
+
+      &:focus-within {
+        @apply border-blue-400 ring-2 ring-blue-100;
+      }
 
       input {
-        @apply placeholder:text-gray-400;
+        @apply min-w-0 flex-1 bg-transparent text-sm text-gray-900 outline-none placeholder:text-gray-400;
       }
     }
 
-    .blog {
-      @apply bg-white p-10 max-w-3xl mx-auto;
+    .safari-toolbar {
+      @apply flex items-center justify-center border-b border-gray-200 bg-gray-50 px-4 py-2;
+    }
 
-      h2 {
-        @apply text-xl font-bold text-pink-600 mb-10;
+    .safari-content {
+      @apply flex-1 overflow-y-auto bg-white px-8 py-7;
+
+      h1 {
+        @apply text-xl font-bold text-gray-900;
       }
 
-      .blog-post {
-        @apply grid grid-cols-12 space-x-5;
+      .safari-intro {
+        @apply mt-1 text-sm text-gray-500;
+      }
+
+      .safari-project-list {
+        @apply mx-auto mt-7 max-w-3xl space-y-4;
+      }
+
+      .safari-project {
+        @apply flex gap-4 rounded-xl border border-gray-200 bg-white p-5 shadow-sm;
+      }
+
+      .safari-project-icon {
+        @apply flex size-16 flex-none items-center justify-center overflow-hidden rounded-lg bg-gray-100 text-gray-400;
 
         img {
-          @apply size-full rounded-md object-cover;
+          @apply size-full object-cover;
+        }
+      }
+
+      .safari-project-details {
+        @apply min-w-0 flex-1;
+
+        h2 {
+          @apply mt-2 text-base font-semibold text-gray-900;
         }
 
-        .content {
-          @apply col-span-10 space-y-3;
-
-          p {
-            @apply text-xs text-gray-500;
-          }
-
-          h3 {
-            @apply font-semibold text-base text-gray-800;
-          }
-
-          a {
-            @apply text-blue-600 text-xs hover:underline flex items-center gap-3;
-          }
+        p {
+          @apply mt-1 text-sm leading-relaxed text-gray-600;
         }
+
+        a {
+          @apply mt-3 inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-blue-600 hover:text-blue-800 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600;
+        }
+      }
+
+      .safari-project-categories {
+        @apply flex flex-wrap gap-2;
+
+        span {
+          @apply rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600;
+        }
+      }
+
+      .safari-empty-state {
+        @apply mt-7 rounded-lg border border-dashed border-gray-300 bg-gray-50 px-4 py-6 text-center text-sm text-gray-500;
+      }
+    }
+  }
+
+  @media (max-width: 640px) {
+    #safari {
+      top: 1rem;
+      width: calc(100vw - 1rem);
+      height: calc(100dvh - 7rem);
+
+      .safari-content {
+        @apply px-4 py-5;
+      }
+
+      .safari-project {
+        @apply gap-3 p-4;
       }
     }
   }
