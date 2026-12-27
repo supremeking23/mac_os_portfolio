@@ -13,6 +13,9 @@ interface WindowsStoreState {
 interface WindowsStoreActions {
     openWindow: (windowKey: WindowKey, data?: WindowData) => void;
     closeWindow: (windowKey: WindowKey) => void;
+    minimizeWindow: (windowKey: WindowKey) => void;
+    restoreWindow: (windowKey: WindowKey) => void;
+    toggleMaximize: (windowKey: WindowKey) => void;
     focusWindow: (windowKey: WindowKey) => void;
 }
 
@@ -32,6 +35,7 @@ const useWindowsStore = create<WindowsStore>()(
                 // Defensive: if the windowKey is invalid, do nothing
                 if (!win) return;
                 win.isOpen = true;
+                win.isMinimized = false;
                 win.zIndex = state.nextZIndex;
                 win.data = data ?? win.data;
                 state.nextZIndex++;
@@ -44,8 +48,36 @@ const useWindowsStore = create<WindowsStore>()(
                 // Defensive: if the windowKey is invalid, do nothing
                 if (!win) return;
                 win.isOpen = false;
+                win.isMinimized = false;
+                win.isMaximized = false;
                 win.zIndex = INITIAL_Z_INDEX;
                 win.data = null;
+            }),
+
+        // Hides a window without closing it or clearing its data
+        minimizeWindow: (windowKey: WindowKey) =>
+            set((state) => {
+                const win = state.windows[windowKey];
+                if (!win || !win.isOpen) return;
+                win.isMinimized = true;
+            }),
+
+        // Restores a minimized window and brings it to the front
+        restoreWindow: (windowKey: WindowKey) =>
+            set((state) => {
+                const win = state.windows[windowKey];
+                if (!win || !win.isOpen) return;
+                win.isMinimized = false;
+                win.zIndex = state.nextZIndex++;
+            }),
+
+        // Toggles maximize/restore without changing the window's open state
+        toggleMaximize: (windowKey: WindowKey) =>
+            set((state) => {
+                const win = state.windows[windowKey];
+                if (!win || !win.isOpen || win.isMinimized) return;
+                win.isMaximized = !win.isMaximized;
+                win.zIndex = state.nextZIndex++;
             }),
 
         // Brings a window to the front without changing open state

@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Tooltip } from "react-tooltip";
 import gsap from "gsap";
+import { Minimize2 } from "lucide-react";
 
 import { dockApps } from "#constants";
 import { useGSAP } from "@gsap/react";
@@ -8,7 +9,7 @@ import useWindowsStore from "#store/window";
 import type { ToggleAppParams, WindowKey } from "#types";
 
 const Dock = () => {
-    const {openWindow, closeWindow, windows } = useWindowsStore();
+    const {openWindow, closeWindow, restoreWindow, windows } = useWindowsStore();
     const dockRef = useRef<HTMLDivElement>(null);
 
     useGSAP(() => {
@@ -75,6 +76,11 @@ const Dock = () => {
             return;
         }
 
+        if (window.isMinimized) {
+            restoreWindow(windowKey);
+            return;
+        }
+
         if (window.isOpen) {
             closeWindow(windowKey);
         } else {
@@ -84,27 +90,36 @@ const Dock = () => {
   return (
     <section id="dock">
     <div ref={dockRef} className="dock-container">
-        {dockApps.map(({id, name, icon, canOpen}) => (
-            <div key={id} className="relative flex justify-center">
-                <button 
-                    type="button"
-                    className="dock-icon"
-                    aria-label={name}
-                    data-tooltip-id="dock-tooltip"
-                    data-tooltip-content={name}
-                    data-tooltip-delay-show={150}
-                    disabled={!canOpen}
-                    onClick={() => toggleApp({id, canOpen})}
-                >
-                    <img 
-                        src={`/images/${icon}`}
-                        alt={name}
-                        loading="lazy"
-                        className={canOpen ? "" : "opacity-60"}
-                    />
-                </button>
-            </div>
-        ))}
+        {dockApps.map(({id, name, icon, canOpen}) => {
+            const isMinimized = canOpen && windows[id as WindowKey]?.isMinimized;
+
+            return (
+                <div key={id} className="relative flex justify-center">
+                    <button
+                        type="button"
+                        className="dock-icon"
+                        aria-label={isMinimized ? `Restore ${name}` : name}
+                        data-tooltip-id="dock-tooltip"
+                        data-tooltip-content={isMinimized ? `${name} — minimized; click to restore` : name}
+                        data-tooltip-delay-show={150}
+                        disabled={!canOpen}
+                        onClick={() => toggleApp({id, canOpen})}
+                    >
+                        <img
+                            src={`/images/${icon}`}
+                            alt={name}
+                            loading="lazy"
+                            className={canOpen ? "" : "opacity-60"}
+                        />
+                        {isMinimized && (
+                            <span className="dock-minimized-indicator" aria-hidden="true">
+                                <Minimize2 size={14} strokeWidth={2.5} />
+                            </span>
+                        )}
+                    </button>
+                </div>
+            );
+        })}
         <Tooltip 
             id="dock-tooltip" 
             place="top" 

@@ -90,27 +90,35 @@ body {
     }
 
     .dock-icon {
-      @apply size-14 3xl:size-20 cursor-pointer;
+      @apply relative size-14 3xl:size-20 cursor-pointer;
 
       img {
         @apply object-cover object-center;
       }
+    }
+
+    .dock-minimized-indicator {
+      @apply absolute -right-1 -bottom-1 flex size-6 items-center justify-center rounded-full border border-white bg-[#ffc030] text-black shadow-lg pointer-events-none;
     }
   }
 
   #window-controls {
     @apply flex gap-2;
 
+    .window-control {
+      @apply flex size-3.5 items-center justify-center rounded-full border-0 p-0 text-black cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600;
+    }
+
     .close {
-      @apply size-3.5 rounded-full bg-[#ff6157] cursor-pointer;
+      @apply bg-[#ff6157];
     }
 
     .minimize {
-      @apply size-3.5 rounded-full bg-[#ffc030];
+      @apply bg-[#ffc030];
     }
 
     .maximize {
-      @apply size-3.5 rounded-full bg-[#2acb42];
+      @apply bg-[#2acb42];
     }
   }
 

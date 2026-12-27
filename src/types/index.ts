@@ -24,6 +24,8 @@ export type WindowData = Record<string, unknown> | null;
 // Shape of each individual window's state
 export interface WindowState {
     isOpen: boolean;
+    isMinimized: boolean;
+    isMaximized: boolean;
     zIndex: number;
     data: WindowData;
 }
