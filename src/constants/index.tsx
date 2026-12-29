@@ -1,3 +1,5 @@
+import { GALLERY_LOCATION } from "../data/gallery";
+
 const navLinks = [
   {
     id: 1,
@@ -478,6 +480,7 @@ export const locations = {
   about: ABOUT_LOCATION,
   resume: RESUME_LOCATION,
   trash: TRASH_LOCATION,
+  photos: GALLERY_LOCATION,
 };
 
 const INITIAL_Z_INDEX = 1000;
