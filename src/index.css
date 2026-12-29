@@ -483,15 +483,29 @@ body {
     }
   }
 
-  #txtfile {
+  #txtfile,
+  .txtfile-window {
     @apply w-md absolute top-36 right-32 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
 
     h2 {
       @apply font-bold text-sm text-center w-full;
     }
+
+    .txtfile-content {
+      padding: 24px;
+
+      h3 {
+        margin-bottom: 12px;
+      }
+
+      p {
+        margin-bottom: 12px;
+      }
+    }
   }
 
-  #imgfile {
+  #imgfile,
+  .imgfile-window {
     @apply w-xl absolute top-40 left-2/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
 
     #window-header {
@@ -507,6 +521,35 @@ body {
         @apply w-full h-fit object-contain object-center;
       }
     }
+  }
+
+  .window-resize-handle {
+    position: absolute;
+    z-index: 20;
+  }
+
+  .window-resize-right {
+    top: 8px;
+    right: 0;
+    bottom: 8px;
+    width: 8px;
+    cursor: ew-resize;
+  }
+
+  .window-resize-bottom {
+    right: 8px;
+    bottom: 0;
+    left: 8px;
+    height: 8px;
+    cursor: ns-resize;
+  }
+
+  .window-resize-corner {
+    right: 0;
+    bottom: 0;
+    width: 16px;
+    height: 16px;
+    cursor: nwse-resize;
   }
 
   #home {
