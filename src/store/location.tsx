@@ -2,7 +2,9 @@ import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";
 import { locations } from "#constants";
 
-type Location = (typeof locations)[keyof typeof locations];
+export type Location =
+    | (typeof locations)[keyof typeof locations]
+    | (typeof locations.work.children)[number];
 
 interface LocationStoreState {
     activeLocation: Location | null;

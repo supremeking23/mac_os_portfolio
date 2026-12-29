@@ -72,7 +72,8 @@ const WindowWrapper = <Props extends object>(
                     };
                 }
                 draggable?.disable();
-                gsap.set(el, { x: 0, y: 0 });
+                gsap.set(el, { x: 0, y: 0, scale: 1, overwrite: true });
+                el.style.transform = "none";
                 return;
             }
 
@@ -98,15 +99,15 @@ const WindowWrapper = <Props extends object>(
                         zIndex,
                         position: "fixed",
                         top: "48px",
-                        right: "16px",
-                        bottom: "96px",
                         left: "16px",
-                        width: "auto",
-                        height: "auto",
+                        right: "auto",
+                        bottom: "auto",
+                        width: "calc(100vw - 32px)",
+                        height: "calc(100dvh - 144px)",
                         transform: "none",
                     }
                     : { zIndex }}
-                className="absolute"
+                className={isMaximized ? "absolute maximized" : "absolute"}
             >
                 <Component {...props} onFocus={() => focusWindow(windowKey)} />
             </section>
