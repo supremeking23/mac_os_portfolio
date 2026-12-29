@@ -107,7 +107,7 @@ const Dock = () => {
                         onClick={() => toggleApp({id, canOpen})}
                     >
                         <img
-                            src={`/images/${icon}`}
+                            src={assetUrl(`/images/${icon}`)}
                             alt={name}
                             loading="lazy"
                             className={canOpen ? "" : "opacity-60"}
@@ -135,3 +135,4 @@ const Dock = () => {
 }
 
 export default Dock;
+import { assetUrl } from "#utils/assets";

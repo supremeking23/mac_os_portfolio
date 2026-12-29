@@ -4,6 +4,7 @@ import WindowWrapper from "#hoc/WindowWrapper";
 import { GALLERY_LOCATION } from "../data/gallery";
 import type { GalleryFile, GalleryFolder, GalleryItem } from "../data/gallery";
 import useWindowsStore from "#store/window";
+import { assetUrl } from "#utils/assets";
 
 const toWindowData = (item: GalleryFile) =>
     item as unknown as Record<string, unknown>;
@@ -120,7 +121,7 @@ const Photos = () => {
                             <li key={item.id}>
                                 <button type="button" onClick={() => openItem(item)}>
                                     {item.kind === "folder" ? (
-                                        <img src="/images/folder.png" alt="" />
+                                        <img src={assetUrl("/images/folder.png")} alt="" />
                                     ) : item.fileType === "img" ? (
                                         <img src={item.imageUrl} alt={item.alt ?? item.name} />
                                     ) : item.fileType === "video" ? (
@@ -133,7 +134,7 @@ const Photos = () => {
                                             <span aria-label={`Play ${item.name}`}>▶</span>
                                         </div>
                                     ) : (
-                                        <img src="/images/txt.png" alt="" />
+                                        <img src={assetUrl("/images/txt.png")} alt="" />
                                     )}
                                     <span>{item.name}</span>
                                 </button>

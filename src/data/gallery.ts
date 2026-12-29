@@ -1,3 +1,5 @@
+import { assetUrl } from "#utils/assets";
+
 export interface GalleryAttribution {
     provider: "Unsplash" | "Pexels" | "MDN";
     sourceUrl: string;
@@ -45,7 +47,7 @@ export interface GalleryLocation {
 const UNSPLASH_LICENSE = "https://unsplash.com/license";
 const PEXELS_LICENSE = "https://www.pexels.com/license/";
 
-export const GALLERY_LOCATION: GalleryLocation = {
+const GALLERY_LOCATION_DATA: GalleryLocation = {
     id: 8,
     type: "gallery",
     name: "Gallery",
@@ -318,3 +320,20 @@ export const GALLERY_LOCATION: GalleryLocation = {
         },
     ],
 };
+
+const withAssetBase = <T,>(value: T): T => {
+    if (typeof value === "string") {
+        return (value.startsWith("/") ? assetUrl(value) : value) as T;
+    }
+    if (Array.isArray(value)) {
+        return value.map((item) => withAssetBase(item)) as T;
+    }
+    if (value && typeof value === "object") {
+        return Object.fromEntries(
+            Object.entries(value).map(([key, item]) => [key, withAssetBase(item)]),
+        ) as T;
+    }
+    return value;
+};
+
+export const GALLERY_LOCATION = withAssetBase(GALLERY_LOCATION_DATA);

@@ -1,4 +1,20 @@
 import { GALLERY_LOCATION } from "../data/gallery";
+import { assetUrl } from "#utils/assets";
+
+const withAssetBase = <T,>(value: T): T => {
+  if (typeof value === "string") {
+    return (value.startsWith("/") ? assetUrl(value) : value) as T;
+  }
+  if (Array.isArray(value)) {
+    return value.map((item) => withAssetBase(item)) as T;
+  }
+  if (value && typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, item]) => [key, withAssetBase(item)]),
+    ) as T;
+  }
+  return value;
+};
 
 const navLinks = [
   {
@@ -196,15 +212,24 @@ const gallery = [
   },
 ];
 
+const assetNavLinks = withAssetBase(navLinks);
+const assetNavIcons = withAssetBase(navIcons);
+const assetDockApps = withAssetBase(dockApps);
+const assetBlogPosts = withAssetBase(blogPosts);
+const assetTechStack = withAssetBase(techStack);
+const assetSocials = withAssetBase(socials);
+const assetPhotosLinks = withAssetBase(photosLinks);
+const assetGallery = withAssetBase(gallery);
+
 export {
-  navLinks,
-  navIcons,
-  dockApps,
-  blogPosts,
-  techStack,
-  socials,
-  photosLinks,
-  gallery,
+  assetNavLinks as navLinks,
+  assetNavIcons as navIcons,
+  assetDockApps as dockApps,
+  assetBlogPosts as blogPosts,
+  assetTechStack as techStack,
+  assetSocials as socials,
+  assetPhotosLinks as photosLinks,
+  assetGallery as gallery,
 };
 
 const WORK_LOCATION = {
@@ -476,10 +501,10 @@ const TRASH_LOCATION = {
 };
 
 export const locations = {
-  work: WORK_LOCATION,
-  about: ABOUT_LOCATION,
-  resume: RESUME_LOCATION,
-  trash: TRASH_LOCATION,
+  work: withAssetBase(WORK_LOCATION),
+  about: withAssetBase(ABOUT_LOCATION),
+  resume: withAssetBase(RESUME_LOCATION),
+  trash: withAssetBase(TRASH_LOCATION),
   photos: GALLERY_LOCATION,
 };
 
