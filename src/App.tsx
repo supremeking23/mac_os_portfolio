@@ -1,10 +1,11 @@
-import { Navbar, Welcome, Dock } from "#components";
+import { Navbar, Welcome, Dock, Home } from "#components";
 import {
     Finder,
     Resume,
     Safari,
     Terminal,
     Contact,
+    Photos,
 } from "#windows";
 import { createTextWindow } from "#windows/Text";
 import { createImageWindow } from "#windows/Image";
@@ -26,6 +27,7 @@ export function App() {
       <Resume />
       <Finder />
       <Contact />
+      <Photos />
       {textWindowKeys.map((windowKey) => {
         const TextWindow = createTextWindow(windowKey);
         return <TextWindow key={windowKey} />;
@@ -34,6 +36,7 @@ export function App() {
         const ImageWindow = createImageWindow(windowKey);
         return <ImageWindow key={windowKey} />;
       })}
+      <Home />
     </main>
   )
 }
