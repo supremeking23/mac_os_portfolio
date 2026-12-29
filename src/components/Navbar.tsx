@@ -1,6 +1,7 @@
 import dayjs from "dayjs";
 import { navLinks, navIcons } from "#constants/index";
 import useWindowsStore from "#store/window";
+import { assetUrl } from "#utils/assets";
 
 const Navbar = () => {
   const openWindow = useWindowsStore((state) => state.openWindow);
@@ -8,7 +9,7 @@ const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="nav-container">
-        <img src="/images/logo.svg" alt="Logo" />
+        <img src={assetUrl("/images/logo.svg")} alt="Logo" />
         <p className="font-bold">Ivan's Portfolio</p>
         <ul className="nav-menu">
          {/* auto returns what's inside the map function if we use parenthesis directly instead of a curly brace */}

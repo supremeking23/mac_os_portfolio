@@ -1,6 +1,7 @@
 import WindowControls from "#components/WindowControls";
 import WindowWrapper from "#hoc/WindowWrapper";
 import { socials } from "#constants";
+import { assetUrl } from "#utils/assets";
 
 const Contact = () => (
     <>
@@ -11,7 +12,7 @@ const Contact = () => (
 
         <div className="p-5 space-y-5">
             <img
-                src="/images/profile-placeholder.jpg"
+                src={assetUrl("/images/profile-placeholder.jpg")}
                 alt="Profile placeholder"
                 className="w-20 rounded-full"
             />

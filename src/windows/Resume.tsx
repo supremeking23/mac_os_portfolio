@@ -6,6 +6,7 @@ import type { SyntheticEvent } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
+import { assetUrl } from "#utils/assets";
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
     "pdfjs-dist/build/pdf.worker.min.mjs",
@@ -25,7 +26,7 @@ const Resume = () => {
                 <WindowControls target="resume" />
                 <h2>Resume.pdf</h2>
                 <a
-                    href="/files/resume.pdf"
+                    href={assetUrl("/files/resume.pdf")}
                     download
                     title="Download resume"
                     aria-label="Download resume"
@@ -40,7 +41,7 @@ const Resume = () => {
 
             <div className="resume-content">
                 <Document
-                    file="/files/resume.pdf"
+                    file={assetUrl("/files/resume.pdf")}
                     onLoadSuccess={({ numPages }) => setPageCount(numPages)}
                 >
                     {Array.from({ length: pageCount }, (_, index) => (
