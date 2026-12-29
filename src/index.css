@@ -395,10 +395,22 @@ body {
   }
 
   #finder {
-    @apply absolute w-3xl left-40 top-20 shadow-2xl drop-shadow-2xl overflow-hidden rounded-xl;
+    @apply absolute w-3xl h-[528px] left-40 top-20 shadow-2xl drop-shadow-2xl overflow-hidden rounded-xl;
+
+    .finder-body {
+      @apply flex h-[480px];
+    }
+
+    &.maximized .finder-body {
+      height: calc(100dvh - 189px);
+    }
 
     .sidebar {
-      @apply w-48 bg-gray-50 border-r border-gray-200 flex flex-col p-5 space-y-3;
+      @apply w-48 min-h-0 overflow-y-auto bg-gray-50 border-r border-gray-200 flex flex-col p-5 space-y-3;
+
+      > div {
+        @apply flex-none;
+      }
 
       h3 {
         @apply text-xs font-medium text-gray-400 mb-1;
@@ -419,10 +431,43 @@ body {
           @apply flex items-center gap-2 px-3 py-2 rounded-md cursor-pointer transition-colors;
         }
       }
+
+      .work-list ul {
+        @apply space-y-3;
+
+        li {
+          @apply flex-col items-center gap-1 px-2 py-2 w-full min-w-0;
+
+          img {
+            @apply size-16;
+          }
+
+          p {
+            @apply block w-full max-w-full min-w-0 text-sm text-center text-gray-700;
+            overflow-wrap: anywhere;
+          }
+
+          &.active p {
+            @apply text-blue-700;
+          }
+
+          &.not-active:hover {
+            @apply bg-gray-200;
+          }
+        }
+
+        li.active {
+          background-color: #dbeafe;
+        }
+
+        li.not-active:hover {
+          background-color: #e5e7eb;
+        }
+      }
     }
 
     .content {
-      @apply flex-1 p-8 bg-white max-w-2xl relative;
+      @apply flex-1 min-w-0 h-full p-8 bg-white relative overflow-hidden;
 
       li {
         @apply absolute flex items-center flex-col gap-3;
