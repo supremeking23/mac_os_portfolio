@@ -1,7 +1,10 @@
 import dayjs from "dayjs";
 import { navLinks, navIcons } from "#constants/index";
+import useWindowsStore from "#store/window";
 
 const Navbar = () => {
+  const openWindow = useWindowsStore((state) => state.openWindow);
+
   return (
     <nav className="navbar">
       <div className="nav-container">
@@ -10,7 +13,19 @@ const Navbar = () => {
         <ul className="nav-menu">
          {/* auto returns what's inside the map function if we use parenthesis directly instead of a curly brace */}
          {navLinks.map((item) => ( 
-            <li key={item.id}><a href={`#${item.name.toLowerCase()}`} className="nav-link">{item.name}</a></li>
+            <li key={item.id}>
+              <a
+                href={`#${item.name.toLowerCase()}`}
+                className="nav-link"
+                onClick={(event) => {
+                  if (item.name !== "Resume") return;
+                  event.preventDefault();
+                  openWindow("resume");
+                }}
+              >
+                {item.name}
+              </a>
+            </li>
          ))}
         </ul>
       </div>

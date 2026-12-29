@@ -1,5 +1,5 @@
 import { Navbar, Welcome, Dock } from "#components";
-import { Safari, Terminal } from "#windows";
+import { Resume, Safari, Terminal } from "#windows";
 
 export function App() {
   return (
@@ -10,6 +10,7 @@ export function App() {
 
       <Safari />
       <Terminal />
+      <Resume />
     </main>
   )
 }
