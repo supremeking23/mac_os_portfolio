@@ -4,7 +4,6 @@ import { locations } from "#constants";
 import useLocationStore from "#store/location";
 import useWindowsStore from "#store/window";
 import type { Location } from "#store/location";
-import type { WindowKey } from "#types";
 import clsx from "clsx";
 import { Search } from "lucide-react";
 
@@ -21,6 +20,14 @@ interface FinderItem {
 
 const toWindowData = (item: FinderItem) =>
     item as unknown as Record<string, unknown>;
+
+const toViewerWindowKey = (item: FinderItem) => {
+    const slug = item.name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+    return `${item.fileType}file-${item.id}-${slug}`;
+};
 
 const Finder = () => {
     const activeLocation = useLocationStore((state) => state.activeLocation);
@@ -47,7 +54,7 @@ const Finder = () => {
         }
 
         if (item.fileType) {
-            const windowKey = `${item.fileType}file` as WindowKey;
+            const windowKey = toViewerWindowKey(item);
             openWindow(windowKey, toWindowData(item));
         }
     };

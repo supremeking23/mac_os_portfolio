@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";
 import { INITIAL_Z_INDEX, WINDOW_CONFIG } from "#constants";
-import type { WindowKey, WindowData, WindowsMap } from "#types";
+import type { WindowData, WindowsMap } from "#types";
 
 // Store state (the data portion)
 interface WindowsStoreState {
@@ -11,12 +11,12 @@ interface WindowsStoreState {
 
 // Store actions (the methods)
 interface WindowsStoreActions {
-    openWindow: (windowKey: WindowKey, data?: WindowData) => void;
-    closeWindow: (windowKey: WindowKey) => void;
-    minimizeWindow: (windowKey: WindowKey) => void;
-    restoreWindow: (windowKey: WindowKey) => void;
-    toggleMaximize: (windowKey: WindowKey) => void;
-    focusWindow: (windowKey: WindowKey) => void;
+    openWindow: (windowKey: string, data?: WindowData) => void;
+    closeWindow: (windowKey: string) => void;
+    minimizeWindow: (windowKey: string) => void;
+    restoreWindow: (windowKey: string) => void;
+    toggleMaximize: (windowKey: string) => void;
+    focusWindow: (windowKey: string) => void;
 }
 
 // Combined store type
@@ -29,11 +29,17 @@ const useWindowsStore = create<WindowsStore>()(
         nextZIndex: INITIAL_Z_INDEX + 1,
 
         // Opens a window and brings it to the front
-        openWindow: (windowKey: WindowKey, data: WindowData = null) =>
+        openWindow: (windowKey: string, data: WindowData = null) =>
             set((state) => {
-                const win = state.windows[windowKey];
-                // Defensive: if the windowKey is invalid, do nothing
-                if (!win) return;
+                const existing = state.windows[windowKey];
+                const win = existing ?? {
+                    isOpen: false,
+                    isMinimized: false,
+                    isMaximized: false,
+                    zIndex: INITIAL_Z_INDEX,
+                    data: null,
+                };
+                state.windows[windowKey] = win;
                 win.isOpen = true;
                 win.isMinimized = false;
                 win.zIndex = state.nextZIndex;
@@ -42,11 +48,15 @@ const useWindowsStore = create<WindowsStore>()(
             }),
 
         // Closes a window and resets its z-index
-        closeWindow: (windowKey: WindowKey) =>
+        closeWindow: (windowKey: string) =>
             set((state) => {
                 const win = state.windows[windowKey];
                 // Defensive: if the windowKey is invalid, do nothing
                 if (!win) return;
+                if (!Object.prototype.hasOwnProperty.call(WINDOW_CONFIG, windowKey)) {
+                    delete state.windows[windowKey];
+                    return;
+                }
                 win.isOpen = false;
                 win.isMinimized = false;
                 win.isMaximized = false;
@@ -55,7 +65,7 @@ const useWindowsStore = create<WindowsStore>()(
             }),
 
         // Hides a window without closing it or clearing its data
-        minimizeWindow: (windowKey: WindowKey) =>
+        minimizeWindow: (windowKey: string) =>
             set((state) => {
                 const win = state.windows[windowKey];
                 if (!win || !win.isOpen) return;
@@ -63,7 +73,7 @@ const useWindowsStore = create<WindowsStore>()(
             }),
 
         // Restores a minimized window and brings it to the front
-        restoreWindow: (windowKey: WindowKey) =>
+        restoreWindow: (windowKey: string) =>
             set((state) => {
                 const win = state.windows[windowKey];
                 if (!win || !win.isOpen) return;
@@ -72,7 +82,7 @@ const useWindowsStore = create<WindowsStore>()(
             }),
 
         // Toggles maximize/restore without changing the window's open state
-        toggleMaximize: (windowKey: WindowKey) =>
+        toggleMaximize: (windowKey: string) =>
             set((state) => {
                 const win = state.windows[windowKey];
                 if (!win || !win.isOpen || win.isMinimized) return;
@@ -81,7 +91,7 @@ const useWindowsStore = create<WindowsStore>()(
             }),
 
         // Brings a window to the front without changing open state
-        focusWindow: (windowKey: WindowKey) =>
+        focusWindow: (windowKey: string) =>
             set((state) => {
                 const win = state.windows[windowKey];
                 // Defensive: if the windowKey is invalid, do nothing

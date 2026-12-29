@@ -1,7 +1,19 @@
 import { Navbar, Welcome, Dock } from "#components";
-import { Finder, Resume, Safari, Terminal } from "#windows";
+import {
+    Finder,
+    Resume,
+    Safari,
+    Terminal,
+} from "#windows";
+import { createTextWindow } from "#windows/Text";
+import { createImageWindow } from "#windows/Image";
+import useWindowsStore from "#store/window";
 
 export function App() {
+  const windows = useWindowsStore((state) => state.windows);
+  const textWindowKeys = Object.keys(windows).filter((key) => key.startsWith("txtfile-"));
+  const imageWindowKeys = Object.keys(windows).filter((key) => key.startsWith("imgfile-"));
+
   return (
     <main>
       <Navbar />
@@ -12,6 +24,14 @@ export function App() {
       <Terminal />
       <Resume />
       <Finder />
+      {textWindowKeys.map((windowKey) => {
+        const TextWindow = createTextWindow(windowKey);
+        return <TextWindow key={windowKey} />;
+      })}
+      {imageWindowKeys.map((windowKey) => {
+        const ImageWindow = createImageWindow(windowKey);
+        return <ImageWindow key={windowKey} />;
+      })}
     </main>
   )
 }

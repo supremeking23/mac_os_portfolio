@@ -31,7 +31,7 @@ export interface WindowState {
 }
 
 // The windows object maps each window key to its state
-export type WindowsMap = Record<WindowKey, WindowState>;
+export type WindowsMap = Record<string, WindowState>;
 
 // =============================================================================
 // Dock Types

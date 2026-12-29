@@ -1,5 +1,4 @@
 import useWindowsStore from "#store/window";
-import type { WindowKey } from "#types";
 import type { SyntheticEvent } from "react";
 import { Maximize2, Minimize2, Minus, X } from "lucide-react";
 
@@ -7,7 +6,7 @@ const stopWindowDrag = (event: SyntheticEvent<HTMLButtonElement>) => {
     event.stopPropagation();
 };
 
-const WindowControl = ({ target }: { target: WindowKey }) => {
+const WindowControl = ({ target }: { target: string }) => {
     const { closeWindow, minimizeWindow, toggleMaximize, windows } = useWindowsStore();
     const isMaximized = windows[target].isMaximized;
 
