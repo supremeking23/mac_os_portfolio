@@ -18,9 +18,9 @@ const Navbar = () => {
                 href={`#${item.name.toLowerCase()}`}
                 className="nav-link"
                 onClick={(event) => {
-                  if (item.name !== "Resume") return;
+                  if (item.name !== "Resume" && item.name !== "Contact") return;
                   event.preventDefault();
-                  openWindow("resume");
+                  openWindow(item.type);
                 }}
               >
                 {item.name}

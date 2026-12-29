@@ -4,6 +4,7 @@ import {
     Resume,
     Safari,
     Terminal,
+    Contact,
 } from "#windows";
 import { createTextWindow } from "#windows/Text";
 import { createImageWindow } from "#windows/Image";
@@ -24,6 +25,7 @@ export function App() {
       <Terminal />
       <Resume />
       <Finder />
+      <Contact />
       {textWindowKeys.map((windowKey) => {
         const TextWindow = createTextWindow(windowKey);
         return <TextWindow key={windowKey} />;

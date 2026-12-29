@@ -11,7 +11,7 @@ interface LocationStoreState {
 }
 
 interface LocationStoreActions {
-    setActiveLocation: (location?: Location | null) => void;
+    setActiveLocation: (location: Location | undefined) => void;
     resetActiveLocation: () => void;
 }
 
@@ -23,8 +23,9 @@ const useLocationStore = create<LocationStore>()(
     immer((set) => ({
         activeLocation: DEFAULT_LOCATION,
 
-        setActiveLocation: (location: Location | null = null) =>
+        setActiveLocation: (location: Location | undefined) =>
             set((state) => {
+                if (location === undefined) return;
                 state.activeLocation = location;
             }),
 
