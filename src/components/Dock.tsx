@@ -92,6 +92,7 @@ const Dock = () => {
     <div ref={dockRef} className="dock-container">
         {dockApps.map(({id, name, icon, canOpen}) => {
             const isMinimized = canOpen && windows[id as WindowKey]?.isMinimized;
+            const isRunning = canOpen && windows[id as WindowKey]?.isOpen;
 
             return (
                 <div key={id} className="relative flex justify-center">
@@ -115,6 +116,9 @@ const Dock = () => {
                             <span className="dock-minimized-indicator" aria-hidden="true">
                                 <Minimize2 size={14} strokeWidth={2.5} />
                             </span>
+                        )}
+                        {isRunning && (
+                            <span className="dock-running-indicator" aria-hidden="true" />
                         )}
                     </button>
                 </div>
